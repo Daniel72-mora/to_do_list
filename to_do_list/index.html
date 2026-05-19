@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Actividades</title>
+    <link rel="stylesheet" href="to_do.css">
+</head>
+<body>
+
+    <header class="header">
+        <nav class="header-content">
+            <figure class="header-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                    <path d="M9 14l2 2 4-4"/>
+                </svg>
+            </figure>
+            <hgroup>
+                <h1>Panel de Actividades</h1>
+                <p class="header-subtitle">Organiza tu día, una tarea a la vez</p>
+            </hgroup>
+        </nav>
+
+        <aside class="stats-row">
+            <article class="stat-card">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                <span class="stat-value" id="stat-total">0</span>
+                <span class="stat-label">Total</span>
+            </article>
+            <article class="stat-card">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span class="stat-value" id="stat-pending">0</span>
+                <span class="stat-label">Pendientes</span>
+            </article>
+            <article class="stat-card">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span class="stat-value" id="stat-done">0</span>
+                <span class="stat-label">Completadas</span>
+            </article>
+        </aside>
+    </header>
+
+    <main>
+        <!-- Progress -->
+        <section class="progress-section">
+            <header class="progress-header">
+                <span class="progress-label">Progreso del día</span>
+                <span class="progress-value" id="progress-text">0%</span>
+            </header>
+            <progress id="progress-bar" max="100" value="0"></progress>
+        </section>
+
+        <!-- Add Task -->
+        <article class="add-task-card">
+            <h2 class="add-task-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                ¿Qué tienes pendiente por hacer hoy?
+            </h2>
+            <form onsubmit="event.preventDefault();">
+                <fieldset class="input-row">
+                    <label for="tarea-input" class="sr-only">Nueva tarea</label>
+                    <input type="text" id="tarea-input" placeholder="Ej: Estudiar para el examen de Scrum" required>
+                    <button type="button" onclick="agregarTarea()" class="btn-add">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <span class="btn-add-text">Agregar</span>
+                    </button>
+                </fieldset>
+                <fieldset class="priority-row">
+                    <legend class="priority-label">Prioridad:</legend>
+                    <button type="button" class="priority-btn" data-priority="baja" onclick="seleccionarPrioridad('baja')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                        Baja
+                    </button>
+                    <button type="button" class="priority-btn active" data-priority="media" onclick="seleccionarPrioridad('media')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                        Media
+                    </button>
+                    <button type="button" class="priority-btn" data-priority="alta" onclick="seleccionarPrioridad('alta')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                        Alta
+                    </button>
+                </fieldset>
+            </form>
+        </article>
+
+        <!-- Filters -->
+        <nav class="filters-section">
+            <menu class="filter-tabs">
+                <li><button class="filter-tab active" data-filter="todas" onclick="filtrarTareas('todas')">Todas</button></li>
+                <li><button class="filter-tab" data-filter="pendientes" onclick="filtrarTareas('pendientes')">Pendientes</button></li>
+                <li><button class="filter-tab" data-filter="completadas" onclick="filtrarTareas('completadas')">Completadas</button></li>
+            </menu>
+            <label class="search-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="search-input" placeholder="Buscar tarea..." oninput="buscarTareas()">
+            </label>
+        </nav>
+
+        <!-- Task List -->
+        <section class="task-list-section">
+            <h3 class="section-title">
+                Mis Tareas
+                <span class="task-count" id="task-count"></span>
+            </h3>
+            <ul id="lista-tareas"></ul>
+            <aside id="empty-state" class="empty-state" style="display:none;">
+                <figure class="empty-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+                </figure>
+                <p class="empty-title" id="empty-title">Agrega tu primera tarea</p>
+                <small class="empty-subtitle" id="empty-subtitle">Empieza escribiendo arriba</small>
+            </aside>
+        </section>
+
+        <!-- Clear completed -->
+        <footer class="clear-section" id="clear-section" style="display:none;">
+            <span class="clear-info" id="clear-info"></span>
+            <button class="btn-clear" onclick="limpiarCompletadas()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                Limpiar completadas
+            </button>
+        </footer>
+    </main>
+
+    <footer class="page-footer">
+        <hr>
+        <p>Panel de Actividades &middot; Proyecto Entregable Semántico</p>
+    </footer>
+
+    <!-- Toast notifications -->
+    <aside id="toast-container"></aside>
+
+    <script src="to_do.js"></script>
+</body>
+</html>
